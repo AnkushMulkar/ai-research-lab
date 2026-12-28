@@ -46,4 +46,4 @@ Open-source notebooks, benchmarks, and reproducible systems experiments from **V
 ## How to Contribute
 1. Fork this repository and open a reproducible experiment folder (`experiments/<stage>-<topic>/`).
 2. Include exact hardware specs, benchmark numbers, and reproduction commands.
-3. Submit a PR or apply via `https://www.verticalcombinator.com/research#contribute`.
+3. Open a Pull Request directly on GitHub.
