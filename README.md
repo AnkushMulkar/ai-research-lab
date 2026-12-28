@@ -1,128 +1,49 @@
-# AI Research Lab
+# Vertical Combinator — AI Foundational Model & Systems Research Lab
 
-> Exploring how modern AI models are built, trained, optimized, evaluated, and improved — through experiments, research, and reproducible work.
+Open-source notebooks, benchmarks, and reproducible systems experiments from **Vertical Combinator** (`https://www.verticalcombinator.com/research`).
 
-I am **Ankush Mulkar**, an Engineering Manager working on AI-native products.
-
-My professional work is primarily focused on building and shipping AI systems using modern foundation models.
-
-This repository is where I go deeper.
-
-Instead of only using existing models, I am studying the principles and technologies behind them and experimenting with how they can be improved, adapted, compressed, and evaluated.
-
-## Research Focus
-
-My current areas of interest include:
-
-* Foundation model architectures
-* Transformers and attention mechanisms
-* LLM training and post-training
-* Fine-tuning and parameter-efficient fine-tuning
-* Knowledge and capability distillation
-* Reasoning models
-* Mixture-of-Experts (MoE)
-* Model evaluation and benchmarking
-* Quantization and model compression
-* Efficient training and inference
-* Open-weight and open-source AI models
-* GPU and AI infrastructure
-* Model behavior and failure analysis
-* Small and efficient language models
-
-## Research Approach
-
-I am following a simple loop:
-
-**Learn → Reproduce → Experiment → Measure → Understand → Publish**
-
-Rather than only reading papers, I want to reproduce important ideas, run controlled experiments, understand their limitations, and explore questions that remain unanswered.
-
-## Current Research
-
-### 01 — Model Distillation
-
-**Question:**
-How much capability from larger frontier models can be transferred to smaller models through different forms of distillation?
-
-I am currently studying:
-
-* Teacher–student training
-* Reasoning distillation
-* Data quality vs. data quantity
-* Model size vs. capability
-* Distillation strategies
-* Evaluation methodology
-* Performance vs. inference cost
-
-This project will evolve as experiments produce new questions.
-
-## Research Principles
-
-* **Reproducibility over hype**
-* **Evidence over assumptions**
-* **Experiments over opinions**
-* **Understanding over memorization**
-* **Small experiments are better than no experiments**
-* **Document failures, not only successful results**
-* **Prefer open and reproducible research where possible**
-
-## Repository Structure
-
-```text
-research/
-├── papers/          # Paper notes and deep readings
-├── experiments/     # Experiments and results
-├── benchmarks/     # Evaluation datasets and benchmarks
-├── implementations/ # Reimplementations of research ideas
-├── models/          # Model experiments and configurations
-├── datasets/        # Research datasets and preparation
-└── notes/           # Concepts, observations and research questions
-```
-
-## Long-Term Direction
-
-The goal is to develop from an AI engineer who **uses foundation models** into an engineer who deeply understands and contributes to the **science and engineering of foundation models**.
-
-Long term, I want to contribute through:
-
-* Research publications
-* Open-source implementations
-* Reproducible experiments
-* Benchmarks
-* Model and training research
-* AI systems research
-
-I don't currently have access to frontier-scale compute.
-
-That is intentional in how I approach the problem: I am interested in questions around **efficiency, distillation, evaluation, model behavior, smaller models, and reproducible research** where meaningful work can be done without massive infrastructure.
-
-## Collaboration
-
-I am interested in collaborating with people who are serious about learning and experimenting in AI research.
-
-You don't need to be an established researcher or have published papers.
-
-If you are an:
-
-* ML/AI engineer
-* graduate student
-* researcher early in your career
-* strong student
-* engineer experimenting with open-weight models
-
-and you want to **learn, reproduce papers, run experiments, and eventually publish research**, feel free to reach out.
-
-The goal is simple:
-
-> **Learn together. Build together. Experiment together. Publish together.**
+> **Motive:** Move builders beyond wrapping external APIs into engineers who understand how foundational and open-weight models run, compress, distill, align, and scale on real market hardware.
 
 ---
 
-### Status
+## Beginner → Expert Research Journey
 
-**Stage:** Building the research foundation
-**Current focus:** Foundation models, distillation, and efficient AI
-**First project:** Model Distillation
+### Stage 01 · Beginner — Local Inference & Hardware Foundations
+- **Target Hardware:** Laptop, Apple Silicon (Unified Memory), Single Consumer GPU
+- **Core Concepts:**
+  - Running open-weight models locally (`llama.cpp`, `MLX`, `Ollama`)
+  - Quantization fundamentals (`FP16` → `INT8` → `Q4_K_M`, GGUF)
+  - VRAM & memory-bandwidth math, KV-cache sizing, tokens/sec vs. TTFT benchmarking
 
+### Stage 02 · Intermediate — High-Throughput Serving, Fine-Tuning & Distillation
+- **Target Hardware:** `RTX 4090 / 5090`, `A10G`, `L40S`
+- **Core Concepts:**
+  - Production serving with **vLLM** & **SGLang** (continuous batching, PagedAttention)
+  - Parameter-efficient fine-tuning (**LoRA / QLoRA**) & synthetic data curation
+  - **Knowledge & Reasoning Distillation** (compressing large teacher models into 1.5B–8B students)
+  - Quantization formats (**AWQ, GPTQ, FP8**) and automated regression evals
 
-[AnkushMulkar/ai-research-lab](https://github.com/AnkushMulkar/ai-research-lab)
+### Stage 03 · Advanced — Architectures, Long Context, MoE & Agentic RL
+- **Target Hardware:** Multi-GPU `A100 / H100` Nodes
+- **Core Concepts:**
+  - Building Transformer, **Mixture of Experts (MoE)**, and **Hybrid SSM/Mamba** blocks from scratch in PyTorch (nano-scale 10M–150M params)
+  - Long-context scaling (**RoPE / YaRN**, **Ring Attention / Context Parallelism**)
+  - Multimodal & Omni tokenization (Vision-Language ViT + audio codecs)
+  - Post-training & alignment: **DPO**, **RLVR / GRPO**, and **Agentic Environment RL** inside live code/terminal sandboxes
+  - Custom **Triton / CUDA kernels** & **Speculative Decoding**
+
+### Stage 04 · Expert — Distributed Training, Clusters & Frontier Safety
+- **Target Hardware:** Multi-Node `H100 / H200 / B200` Clusters
+- **Core Concepts:**
+  - **4D/5D Parallelism** (`DP + FSDP + TP + PP + CP + EP`) & **FP8** mixed-precision training
+  - Cluster networking (**NVLink / NVSwitch**, **InfiniBand / RoCEv2**, **NCCL collectives**)
+  - **Prefill-Decode (PD) Disaggregation**, KV-cache offloading, and fault-tolerant checkpointing
+  - Pre-training data pipelines (MinHash/LSH deduplication, quality filtering, mixing)
+  - Frontier safety: contamination-free benchmarks, adversarial red-teaming, and refusal calibration
+
+---
+
+## How to Contribute
+1. Fork this repository and open a reproducible experiment folder (`experiments/<stage>-<topic>/`).
+2. Include exact hardware specs, benchmark numbers, and reproduction commands.
+3. Submit a PR or apply via `https://www.verticalcombinator.com/research#contribute`.
