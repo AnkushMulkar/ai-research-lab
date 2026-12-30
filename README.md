@@ -55,3 +55,5 @@ Open-source notebooks, benchmarks, and reproducible systems experiments from **V
 | Date | Stage | Machine / Hardware | Experiment / Script | Measured Result |
 |---|---|---|---|---|
 | 2026-12-28 | Stage 01 | Local | `01-local-inference/vram_estimator.py` | Initialized FP16/INT8/Q4 VRAM estimator |
+| 2026-12-29 | Stage 01 | Local | `01-local-inference/quantization_comparison.py` | Compared FP16/INT8/Q4_K_M/Q2_K footprints across 3B/8B/70B |
+| 2026-12-30 | Stage 01 | Local | `01-local-inference/kv_cache_scaling.py` | Benchmarked GQA vs MHA KV-cache growth from 2K to 128K context |
